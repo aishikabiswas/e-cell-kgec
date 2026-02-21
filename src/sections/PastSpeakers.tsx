@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { Linkedin } from 'lucide-react';
-import Marquee from '../components/Marquee';
+import { useState, useEffect, useRef } from 'react';
+import { Linkedin, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const members = [
     {
@@ -83,6 +82,14 @@ const members = [
     },
 ];
 
+// Triple the array so we can loop seamlessly in both directions
+const looped = [...members, ...members, ...members];
+const CARD_WIDTH = 220;
+const CARD_GAP = 20;
+const CARD_STEP = CARD_WIDTH + CARD_GAP;
+// Start in the middle copy so we can go backward too
+const INITIAL_OFFSET = members.length;
+
 function SpeakerCard({ member }: { member: typeof members[0] }) {
     const [hovered, setHovered] = useState(false);
 
@@ -92,17 +99,13 @@ function SpeakerCard({ member }: { member: typeof members[0] }) {
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
         >
-            {/* Photo */}
             <div className="relative w-full h-[240px] overflow-hidden">
                 <img
                     src={member.imgurl}
                     alt={member.name}
                     className={`w-full h-full object-cover object-top transition-transform duration-500 ${hovered ? 'scale-105' : 'scale-100'}`}
                 />
-                {/* gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-                {/* LinkedIn button — only on hovered card */}
                 <a
                     href={member.linkedinUrl}
                     target="_blank"
@@ -113,8 +116,6 @@ function SpeakerCard({ member }: { member: typeof members[0] }) {
                     <Linkedin size={16} />
                 </a>
             </div>
-
-            {/* Info */}
             <div className="px-4 py-4">
                 <h3 className={`text-sm font-bold leading-snug mb-1 transition-colors ${hovered ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]'}`}>
                     {member.name}
@@ -128,6 +129,49 @@ function SpeakerCard({ member }: { member: typeof members[0] }) {
 }
 
 export default function PastSpeakers() {
+    const [offset, setOffset] = useState(INITIAL_OFFSET);
+    const [animated, setAnimated] = useState(true);
+    const [paused, setPaused] = useState(false);
+    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+    // When offset drifts outside the middle copy, silently reset without animation
+    useEffect(() => {
+        if (offset >= members.length * 2) {
+            // Reached end of second copy — jump back to same position in first copy (no animation)
+            setTimeout(() => {
+                setAnimated(false);
+                setOffset(offset - members.length);
+            }, 400);
+        } else if (offset < members.length) {
+            // Went before middle copy — jump forward to same position in second copy (no animation)
+            setTimeout(() => {
+                setAnimated(false);
+                setOffset(offset + members.length);
+            }, 400);
+        }
+    }, [offset]);
+
+    // Re-enable animation after the silent jump
+    useEffect(() => {
+        if (!animated) {
+            const t = setTimeout(() => setAnimated(true), 20);
+            return () => clearTimeout(t);
+        }
+    }, [animated]);
+
+    const next = () => setOffset(prev => prev + 1);
+    const prev = () => setOffset(prev => prev - 1);
+
+    useEffect(() => {
+        if (!paused) {
+            intervalRef.current = setInterval(next, 1200);
+        }
+        return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+    }, [paused]);
+
+    // Dot position relative to the middle copy
+    const dotIndex = ((offset - members.length) % members.length + members.length) % members.length;
+
     return (
         <section className="relative py-24 bg-[var(--bg-primary)] overflow-hidden" id="past-speakers">
             {/* Ambient glow */}
@@ -150,12 +194,59 @@ export default function PastSpeakers() {
                 </p>
             </div>
 
-            <div className="relative z-10">
-                <Marquee className="[--duration:35s] [--gap:1.25rem]" pauseOnHover>
-                    {members.map((m, i) => (
-                        <SpeakerCard key={i} member={m} />
-                    ))}
-                </Marquee>
+            {/* Carousel with arrows on left/right */}
+            <div
+                className="relative z-10 flex items-center gap-3 px-2"
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+            >
+                {/* Left arrow */}
+                <button
+                    onClick={prev}
+                    className="shrink-0 w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] flex items-center justify-center transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-dim)] z-10"
+                >
+                    <ChevronLeft size={18} />
+                </button>
+
+                {/* Track */}
+                <div className="relative flex-1 overflow-hidden">
+                    {/* Left fade */}
+                    <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 z-10 bg-gradient-to-r from-[var(--bg-primary)] to-transparent" />
+                    {/* Right fade */}
+                    <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 z-10 bg-gradient-to-l from-[var(--bg-primary)] to-transparent" />
+
+                    <div
+                        className="flex gap-5 py-2"
+                        style={{
+                            transform: `translateX(-${offset * CARD_STEP}px)`,
+                            transition: animated ? 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+                            width: `${looped.length * CARD_STEP}px`,
+                        }}
+                    >
+                        {looped.map((m, i) => (
+                            <SpeakerCard key={i} member={m} />
+                        ))}
+                    </div>
+                </div>
+
+                {/* Right arrow */}
+                <button
+                    onClick={next}
+                    className="shrink-0 w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] flex items-center justify-center transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-dim)] z-10"
+                >
+                    <ChevronRight size={18} />
+                </button>
+            </div>
+
+            {/* Dot indicators */}
+            <div className="relative z-10 flex items-center justify-center gap-1.5 mt-6">
+                {members.map((_, i) => (
+                    <button
+                        key={i}
+                        onClick={() => setOffset(members.length + i)}
+                        className={`rounded-full transition-all duration-300 ${i === dotIndex ? 'w-5 h-2 bg-[var(--accent)]' : 'w-2 h-2 bg-[var(--border-hover)]'}`}
+                    />
+                ))}
             </div>
         </section>
     );

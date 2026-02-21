@@ -37,9 +37,7 @@ export default function Footer() {
                     {/* Brand */}
                     <div>
                         <div className="flex items-center gap-2.5 mb-5">
-                            <div className="w-10 h-10 rounded-full bg-[var(--accent)] flex items-center justify-center font-extrabold text-lg text-black">
-                                E
-                            </div>
+                            <img src="/ecell-logo.jpeg" alt="E-Cell KGEC" className="w-10 h-10 rounded-full object-cover" />
                             <span className="text-lg font-bold text-[var(--text-primary)]">
                                 E-Cell <span className="text-[var(--accent)]">KGEC</span>
                             </span>

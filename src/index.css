@@ -96,7 +96,7 @@
 /* ===== Global Base Styles ===== */
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -105,9 +105,10 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
+
 
 a {
   text-decoration: none;
@@ -219,6 +220,19 @@ button {
   to {
     transform: translateY(calc(-100% - var(--gap)));
   }
+}
+
+@keyframes scroll-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-x {
+  animation: scroll-x 15s linear infinite;
 }
 
 @keyframes blink-cursor {

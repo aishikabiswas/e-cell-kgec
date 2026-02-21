@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, MapPin, } from "lucide-react";
 import { Highlighter } from "../components/magicui/highlighter";
 export default function Events() {
@@ -7,36 +8,39 @@ export default function Events() {
     const events = [
         {
             id: 1,
+            slug: "e-summit",
             title: "E-Summit 2025",
             category: "Flagship Event",
             date: "March 15-17",
             location: "KGEC Campus",
-            image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop&q=80",
+            image: "/e-summit/hero.jpg",
             color: "#F7931E",
             description: "Experience an unforgettable 3-day entrepreneurial summit featuring keynote speakers, pitching sessions, and networking.",
             stats: [
-                { label: "Attendees", value: "800+" },
+                { label: "Attendees", value: "2000+" },
                 { label: "Speakers", value: "15+" },
                 { label: "Prizes", value: "₹2L+" },
             ]
         },
         {
             id: 2,
-            title: "Ignition 2025",
-            category: "Hackathon",
-            date: "April 5-6",
-            location: "Innovation Lab",
+            slug: "egnition",
+            title: "Egnition ",
+            category: "Fresher's Orientation",
+            date: "January 21",
+            location: "AAB Seminar Hall, KGEC",
             image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop&q=80",
             color: "#ffd700",
-            description: "A 36-hour intense hackathon where developers and designers collaborate to build innovative technological solutions.",
+            description: "The Fresher’s Orientation that introduces newcomers to entrepreneurship, innovation, and the exciting journey of turning ideas into impact.",
             stats: [
-                { label: "Teams", value: "50+" },
-                { label: "Hours", value: "36" },
-                { label: "Mentors", value: "10" },
+                { label: "Teams", value: "100+" },
+                { label: "Speakers", value: "10+" },
+                { label: "Competitions", value: "30+" },
             ]
         },
         {
             id: 3,
+            slug: "lumora",
             title: "Lumora",
             category: "Cultural Night",
             date: "May 20",
@@ -144,13 +148,13 @@ export default function Events() {
 
                                     {/* Hover Overlay "Read More" Block */}
                                     <div className="absolute inset-[-1.5rem] bottom-0 bg-[var(--bg-card)] flex items-center justify-center opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 border-t border-[var(--border)]">
-                                        <a
-                                            href="#"
+                                        <Link
+                                            to={`/events/${event.slug}`}
                                             className="inline-flex items-center space-x-2 text-[var(--accent)] font-semibold hover:gap-3 transition-all duration-300"
                                         >
                                             <span>Read More</span>
                                             <ArrowRight size={18} />
-                                        </a>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

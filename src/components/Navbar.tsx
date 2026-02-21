@@ -1,31 +1,35 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
 
 const navItems = [
   {
     label: 'About',
+    href: '/#about',
     dropdown: [
-      { label: 'Our Story', href: '#about' },
-      { label: 'Mission & Vision', href: '#about' },
+      { label: 'Our Story', href: '/#about' },
+      { label: 'Mission & Vision', href: '/#about' },
     ],
   },
   {
     label: 'Events',
+    href: '/#events',
     dropdown: [
-      { label: 'Upcoming Events', href: '#events' },
-      { label: 'Past Events', href: '#events' },
-      { label: 'Workshops', href: '#events' },
+      { label: 'Upcoming Events', href: '/#events' },
+      { label: 'Past Events', href: '/#events' },
+      { label: 'Workshops', href: '/#events' },
     ],
   },
   {
     label: 'Team',
+    href: '/#team',
     dropdown: [
-      { label: 'Core Team', href: '#team' },
-      { label: 'Alumni', href: '#team' },
+      { label: 'Core Team', href: '/#team' },
+      { label: 'Alumni', href: '/#team' },
     ],
   },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -42,19 +46,17 @@ export default function Navbar() {
     <nav className={`fixed top-0 left-0 right-0 h-[72px] z-[1000] flex items-center transition-all duration-250 ease-in-out ${scrolled ? 'bg-[var(--bg-navbar)] backdrop-blur-[20px] border-b border-[var(--glass-border)]' : ''}`}>
       <div className="flex items-center justify-between w-full max-w-[1200px] mx-auto px-6">
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-[var(--text-primary)] z-[1001]">
-          <div className="w-9 h-9 rounded-full bg-[var(--accent)] flex items-center justify-center font-extrabold text-sm text-black">
-            E
-          </div>
+        <Link to="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-[var(--text-primary)] z-[1001]">
+          <img src="/ecell-logo.jpeg" alt="E-Cell KGEC" className="w-10 h-10 rounded-full object-cover" />
           <span>E-Cell <span className="text-[var(--accent)]">KGEC</span></span>
-        </a>
+        </Link>
 
         {/* Desktop Nav Links */}
         <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <div key={item.label} className="relative group">
               <a
-                href={item.href || '#'}
+                href={item.href ?? '#'}
                 className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-[var(--text-secondary)] rounded-lg transition-all duration-150 ease-in-out hover:text-[var(--text-primary)] cursor-pointer"
               >
                 {item.label}
@@ -85,7 +87,7 @@ export default function Navbar() {
           <AnimatedThemeToggler />
 
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden md:inline-flex px-5 py-2.5 text-sm font-semibold bg-[var(--accent)] text-black rounded-full transition-all duration-250 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-glow)] hover:-translate-y-0.5"
           >
             Join Us
@@ -110,7 +112,7 @@ export default function Navbar() {
           {navItems.map((item) => (
             <div key={item.label} className="border-b border-[var(--border)]">
               <a
-                href={item.href || '#'}
+                href={item.href ?? '#'}
                 className="flex items-center justify-between py-4 text-lg font-medium text-[var(--text-primary)] cursor-pointer"
                 onClick={() => !item.dropdown && setMobileOpen(false)}
               >
