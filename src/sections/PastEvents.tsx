@@ -15,7 +15,7 @@ export default function PastEvents() {
             category: "Pitch Competition",
             date: "Past Event",
             icon: <Trophy size={48} className="text-[var(--accent)] mb-4" />,
-            image: "https://images.unsplash.com/photo-1556761175-5973b0f32e7e?w=800&h=600&fit=crop&q=80",
+            image: "/event-pitchathon.jpg",
             description: "Pitchathon challenges participants to develop and present a comprehensive business plan that highlights their vision, market potential, and strategy for success. Whether you're an entrepreneur at heart or a business enthusiast, this is your stage to impress investors, mentors, and judges!",
         },
         {
@@ -24,7 +24,7 @@ export default function PastEvents() {
             category: "Idea-Pitching",
             date: "Past Event",
             icon: <Lightbulb size={48} className="text-[var(--accent)] mb-4" />,
-            image: "https://images.unsplash.com/photo-1558442086-8b6c936c1cc8?w=800&h=600&fit=crop&q=80",
+            image: "/event-lumora.jpg",
             description: "LUMORA is the prestigious idea-pitching competition hosted by us where visionary students present innovative ideas that blend creativity, technology, and impact. It offers a dynamic platform to showcase solutions, gain recognition, and connect with mentors, helping young entrepreneurs turn their concepts into real-world opportunities.",
         },
     ];
@@ -67,8 +67,8 @@ export default function PastEvents() {
                                 onClick={() => setIsFlipped(true)}
                                 className="inline-flex items-center space-x-2 bg-white/10 hover:bg-[var(--accent)] text-white hover:text-white border border-white/20 hover:border-transparent px-6 py-2.5 rounded-full font-semibold transition-all duration-300 group/link backdrop-blur-sm"
                             >
-                                <span>Learn More</span>
-                                <ArrowRight size={18} className="transform group-hover/link:translate-x-1 transition-transform" />
+                                <span className="text-white">Learn More</span>
+                                <ArrowRight size={18} className="transform group-hover/link:translate-x-1 transition-transform text-white" />
                             </button>
                         </div>
                     </div>

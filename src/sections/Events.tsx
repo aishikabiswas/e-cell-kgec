@@ -29,7 +29,7 @@ export default function Events() {
             category: "Fresher's Orientation",
             date: "January 21",
             location: "AAB Seminar Hall, KGEC",
-            image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop&q=80",
+            image: "/egnition/hero2.jpg",
             color: "#ffd700",
             description: "The Fresher’s Orientation that introduces newcomers to entrepreneurship, innovation, and the exciting journey of turning ideas into impact.",
             stats: [
@@ -42,16 +42,16 @@ export default function Events() {
             id: 3,
             slug: "lumora",
             title: "Lumora",
-            category: "Cultural Night",
+            category: "Idea-Pitching",
             date: "May 20",
-            location: "Main Ground",
-            image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=600&fit=crop&q=80",
+            location: "MSB Seminar Hall, KGEC",
+            image: "/lumora/hero.jpg",
             color: "#F7931E",
-            description: "The grand finale cultural night featuring live bands, electrifying performances, and an unforgettable celebration.",
+            description: "LUMORA is the prestigious idea-pitching competition hosted by us where visionary students present innovative ideas that blend creativity, technology, and impact.",
             stats: [
-                { label: "Performers", value: "20+" },
-                { label: "Capacity", value: "2000" },
-                { label: "Rating", value: "5/5" },
+                { label: "Participants", value: "2000+" },
+                { label: "Performers", value: "200+" },
+                { label: "Ideas", value: "100+" },
             ]
         },
     ];

@@ -1,5 +1,45 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, MapPin, Users, Mic2, Lightbulb } from 'lucide-react';
+import CountUp from '../components/ui/count-up';
+
+export const egnitionSpeakers = [
+  {
+    imgurl: '/egnition/sonaliroy.png',
+    name: 'Prof. Sonali Roy',
+    title: 'COO at RISE Foundation',
+    linkedinUrl: 'https://www.linkedin.com/in/sonali-roy-a631b667/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3Bed0bQ6MNT5O%2Fn5%2F%2Bdx8EJA%3D%3D',
+  },
+  {
+    imgurl: '/egnition/krishna-bose.jpg',
+    name: 'Krishna Bose',
+    title: 'Head of Engineering at TagMango',
+    linkedinUrl: 'https://www.linkedin.com/in/krishnabose/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3Bwsx2FDHF%2F2Ra2QaRsnKhkW0%3D%3D',
+  },
+  {
+    imgurl: '/egnition/Mohammad-Hasan.jpg',
+    name: 'Mohammad Hasan',
+    title: 'Co-Founder: Tagmango & Fleapo',
+    linkedinUrl: 'https://www.linkedin.com/in/mohammadhasan7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3BnyKkubteN2TW7kT9HVYw%3D%3D',
+  },
+  {
+    imgurl: '/egnition/Subhasis-Chatterjee.jpg',
+    name: 'Subhasis Chatterjee',
+    title: 'Founder & CEO at ConnectIndia',
+    linkedinUrl: 'https://www.linkedin.com/in/subhasischatterjee1/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3BYCO1jxb9TEWKt0lhvNR3ng%3D%3D',
+  },
+  {
+    imgurl: '/egnition/Abhishek-Bhuin.jpg',
+    name: 'Abhishek Bhuin',
+    title: 'SAP Integration Lead at TechM',
+    linkedinUrl: 'https://www.linkedin.com/in/abhishek-bhuin/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3B70mriOmkSG52B6kiJAA963D%3D',
+  },
+  {
+    imgurl: '/egnition/vishal-kumar.jpg',
+    name: 'Vishal Kumar',
+    title: 'Study Abroad Mentor',
+    linkedinUrl: 'https://www.linkedin.com/in/vishalkumar1982/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3ByHN%28Z8D7D2FQRJ8Zb%2FY5fPZw%3D%3D',
+  },
+];
 
 export default function EgnitionPage() {
   return (
@@ -26,7 +66,7 @@ export default function EgnitionPage() {
               </div>
 
               <h1 className="text-[clamp(2.5rem,5vw,3.5rem)] font-bold leading-tight tracking-tight text-[var(--text-primary)] mb-4">
-                <span className="text-[var(--accent)]">Egnition</span> 2025
+                Egnition
               </h1>
 
               <p className="text-lg text-[var(--text-secondary)] max-w-xl mb-8">
@@ -48,7 +88,7 @@ export default function EgnitionPage() {
 
             <div className="rounded-2xl overflow-hidden border border-[var(--border)] aspect-[4/3] max-h-[420px] shadow-lg">
               <img
-                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&h=600&fit=crop&q=80"
+                src="/egnition/hero2.jpg"
                 alt="Egnition 2025"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -66,21 +106,30 @@ export default function EgnitionPage() {
               <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
                 <div className="flex items-center gap-3 mb-2">
                   <Users size={24} className="text-[var(--accent)]" />
-                  <span className="text-2xl font-bold text-[var(--text-primary)]">100+</span>
+                  <span>
+                    <CountUp to={100} className="text-2xl font-bold text-[var(--text-primary)] tracking-tight" />
+                    <span className="text-2xl max-sm:text-xl text-[var(--text-primary)] uppercase tracking-wider">+</span>
+                  </span>
                 </div>
                 <span className="text-sm text-[var(--text-muted)] uppercase tracking-wider">Teams</span>
               </div>
               <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
                 <div className="flex items-center gap-3 mb-2">
                   <Mic2 size={24} className="text-[var(--accent)]" />
-                  <span className="text-2xl font-bold text-[var(--text-primary)]">10+</span>
+                  <span>
+                    <CountUp to={10} className="text-2xl font-bold text-[var(--text-primary)] tracking-tight" />
+                    <span className="text-2xl max-sm:text-xl text-[var(--text-primary)] uppercase tracking-wider">+</span>
+                  </span>
                 </div>
                 <span className="text-sm text-[var(--text-muted)] uppercase tracking-wider">Speakers</span>
               </div>
               <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
                 <div className="flex items-center gap-3 mb-2">
                   <Lightbulb size={24} className="text-[var(--accent)]" />
-                  <span className="text-2xl font-bold text-[var(--text-primary)]">30+</span>
+                  <span>
+                    <CountUp to={30} className="text-2xl font-bold text-[var(--text-primary)] tracking-tight" />
+                    <span className="text-2xl max-sm:text-xl text-[var(--text-primary)] uppercase tracking-wider">+</span>
+                  </span>
                 </div>
                 <span className="text-sm text-[var(--text-muted)] uppercase tracking-wider">Competitions</span>
               </div>
@@ -110,12 +159,12 @@ export default function EgnitionPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-8">
             {[
-              { title: "Workshops", desc: "Hands-on sessions on ideation, design thinking, and building your first pitch.", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop&q=80" },
-              { title: "Speaker Sessions", desc: "Hear from founders and industry experts about their journey and lessons learned.", img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=600&fit=crop&q=80" },
-              { title: "Competitions", desc: "Put your skills to the test in quizzes, case studies, and idea challenges.", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" },
-              { title: "Networking", desc: "Connect with seniors, mentors, and peers who share your passion for innovation.", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" },
+              { title: "BizQuiz Competition", desc: "BizQuiz is a fast-paced battle of brains testing your knowledge of business, startups, markets, brands, and finance!", img: "/egnition/2.jpg" },
+              { title: "Ciphher", desc: "Cipher is  A crossword puzzle competition testing your knowledge in various fields of business and entrepreneurship.", img: "/egnition/3.jpg" },
+              { title: "AdSpoof", desc: "AdSpoof challenges participants to craft humorous, exaggerated, or unconventional advertisements for fictional or real products", img: "/egnition/4.jpg" },
+              
             ].map((event, i) => (
               <div
                 key={i}
@@ -164,22 +213,15 @@ export default function EgnitionPage() {
         </div>
         <div className="relative w-full overflow-hidden">
           <div className="flex gap-6 animate-scroll-x hover:[animation-play-state:paused]">
-            {[...Array(2)].flatMap(() => [
-              { img: "/speakers/Pauline-Laravoire.jpg", name: "Pauline Laravoire", title: "Sustainability at Techno India Group", linkedin: "#" },
-              { img: "/speakers/Vishnu-Mohta.webp", name: "Vishnu Mohta", title: "Co-Founder at Hoichoi TV", linkedin: "#" },
-              { img: "/speakers/Smriti-Tomar.jpg", name: "Smriti Tomar", title: "Co-Founder & CEO at StackWealth", linkedin: "#" },
-              { img: "/speakers/Pranab-Dan.jpg", name: "Pranab Kumar Dan", title: "Professor at IIT Kharagpur", linkedin: "#" },
-              { img: "/speakers/Vivek-Dahiya.webp", name: "Vivek Dahiya", title: "Associate at Australian Trade Mark Attorney", linkedin: "#" },
-              { img: "/speakers/Rajeev-YSR.jpg", name: "Rajeev YSR", title: "CEO at ThunderPlus", linkedin: "#" },
-            ]).map((s, i) => (
+            {[...egnitionSpeakers, ...egnitionSpeakers].map((s, i) => (
               <div
                 key={i}
                 className="w-[220px] shrink-0 group relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] hover:-translate-y-1 hover:border-[var(--accent)]/60 hover:shadow-[var(--shadow-glow)] transition-all"
               >
                 <div className="relative h-[240px] overflow-hidden">
-                  <img src={s.img} alt={s.name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                  <img src={s.imgurl} alt={s.name} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <a href={s.linkedin} target="_blank" rel="noopener noreferrer" className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0077b5] text-white flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-lg">
+                  <a href={s.linkedinUrl} target="_blank" rel="noopener noreferrer" className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0077b5] text-white flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                       <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11 14v-7H5v7h3zm-1.5-8.1a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM19 17v-4.2c0-2.2-1.2-3.3-2.9-3.3-1.3 0-1.9.7-2.2 1.2V10h-3v7h3v-3.8c0-1 .2-2 1.5-2s1.5 1.1 1.5 2.1V17h3z" />
                     </svg>
@@ -212,7 +254,7 @@ export default function EgnitionPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] gap-4">
-            {["/e-summit/1.jpg", "/e-summit/2.jpg", "/e-summit/3.jpg", "/e-summit/4.jpg", "/e-summit/5.jpg", "/e-summit/6.jpg", "/e-summit/7.jpg", "/e-summit/8.jpg"].map((img, i) => (
+            {["/egnition/1.jpg", "/egnition/2.jpg", "/egnition/3.jpg", "/egnition/4.jpg", "/egnition/5.jpg", "/egnition/6.jpg", "/egnition/7.jpg", "/egnition/8.jpg"].map((img, i) => (
               <div
                 key={i}
                 className={`group relative overflow-hidden rounded-2xl ${i % 5 === 0 ? "col-span-2 row-span-2" : ""} ${i === 6 ? "row-span-2" : ""} ${i === 7 ? "row-span-2" : ""}`}
@@ -221,18 +263,6 @@ export default function EgnitionPage() {
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-500" />
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16">
-        <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 p-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
-            <p className="text-[var(--text-secondary)]">Want to participate in Egnition 2025?</p>
-            <a href="/#contact" className="px-6 py-3 rounded-full bg-[var(--accent)] text-black font-semibold hover:bg-[var(--accent-hover)] transition-colors">
-              Get in Touch
-            </a>
           </div>
         </div>
       </section>

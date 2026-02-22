@@ -6,6 +6,7 @@ import Marquee from '../components/Marquee';
 import Folder from '../components/Folder';
 import { Highlighter } from '../components/magicui/highlighter';
 import { useTheme } from '../hooks/useTheme';
+import CountUp from '../components/ui/count-up';
 
 type ExpandedPanel = null | 'gallery' | 'team';
 
@@ -24,35 +25,35 @@ const galleryImages = [
     "/gallery/6 (1).jpg",
 ];
 
-const facultyMembers = [
-    { name: "Dr. Sourabh Kr. Das", role: "Principal", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sourabh", linkedin: "#" },
-    { name: "Prof. Dr. Santanu Das", role: "Chairman", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Santanu", linkedin: "#" },
-    { name: "Dr. Sudip Kr. Adhikary", role: "Secretary", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sudip", linkedin: "#" },
-    { name: "Asst. Prof. Md Iqbal Quraishi", role: "Treasurer", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Iqbal", linkedin: "#" },
-    { name: "Dr. Himadri Sekhar Dutta", role: "Member", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Himadri", linkedin: "#" },
-    { name: "Dr. Barun Mandal", role: "Member", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Barun", linkedin: "#" },
-    { name: "Dr. Biswanath Chakraborty", role: "Member", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Biswanath", linkedin: "#" },
+export const facultyMembers = [
+    { name: "Dr. Sourabh Kr. Das", role: "Principal", image: "/team/sourabh-das.jpg", linkedin: "https://www.kgec.edu.in/principal" },
+    { name: "Prof. Dr. Santanu Das", role: "Chairman", image: "/team/santanu-das.jpg", linkedin: "https://www.linkedin.com/in/santanu-das-856ba328/" },
+    { name: "Dr. Sudip Kr. Adhikary", role: "Secretary", image: "/team/sudip-adhikary.jpg", linkedin: "https://www.linkedin.com/in/sudip-kumar-adhikari-7549b02b/?locale=n" },
+    { name: "Asst. Prof. Md Iqbal Quraishi", role: "Treasurer", image: "/team/iqbal.jpg", linkedin: "https://www.linkedin.com/in/md-iqbal-quraishi-9b8a2663/" },
+    { name: "Dr. Himadri Sekhar Dutta", role: "Member", image: "/team/himadri.jpg", linkedin: "https://scholar.google.com/citations?user=GjTIhJ8AAAAJ&hl=en" },
+    { name: "Dr. Barun Mandal", role: "Member", image: "/team/barun-mandal.jpg", linkedin: "https://www.researchgate.net/profile/Barun-Mandal" },
+    { name: "Dr. Biswanath Chakraborty", role: "Member", image: "/team/biswanath.jpg", linkedin: "https://www.linkedin.com/in/dr-biswanath-chakraborty-8a861025/" },
 ];
 
-const leadingMembers = [
-    { name: "Sarit Paira", role: "Addl. Secretary", dept: "ECE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarit", linkedin: "#" },
-    { name: "Soumili Sahu", role: "Jt. Secretary", dept: "EE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Soumili", linkedin: "#" },
-    { name: "Rupam Mandal", role: "Jt. Secretary", dept: "ECE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Rupam", linkedin: "#" },
-    { name: "Dyutimoy Bhuniya", role: "Jt. Secretary", dept: "IT, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dyutimoy", linkedin: "#" },
-    { name: "Saptarshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Saptarshi", linkedin: "#" },
-    { name: "Indrakshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Indrakshi", linkedin: "#" },
-    { name: "Puspendu Bar", role: "PR & Spons. Head", dept: "IT, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Puspendu", linkedin: "#" },
-    { name: "Udipta Maiti", role: "PR & Spons. Head", dept: "ME, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Udipta", linkedin: "#" },
-    { name: "Samya Halder", role: "Design Head", dept: "ECE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Samya", linkedin: "#" },
-    { name: "Arghya Bala", role: "Design Head", dept: "CSE, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Arghya", linkedin: "#" },
-    { name: "Ishika Senapati", role: "Content Head", dept: "IT, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ishika", linkedin: "#" },
-    { name: "Saikat Roy", role: "Content Head", dept: "IT, 4th Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Saikat", linkedin: "#" },
+export const leadingMembers = [
+    { name: "Sarit Paira", role: "Additional Secretary", dept: "ECE, 4th Year", image: "/team/sarit-paira.jpg", linkedin: "https://www.linkedin.com/in/sarit-paira-134801242/" },
+    { name: "Soumili Sahu", role: "Joint Secretary", dept: "EE, 4th Year", image: "/team/soumili-sahu.webp", linkedin: "https://www.linkedin.com/in/soumili-sahu-674485268/" },
+    { name: "Rupam Mandal", role: "Joint Secretary", dept: "ECE, 4th Year", image: "/team/rupam-mandal.webp", linkedin: "https://www.linkedin.com/in/mandalrupam/" },
+    { name: "Dyutimoy Bhuniya", role: "Joint Secretary", dept: "IT, 4th Year", image: "/team/dyutimoy.webp", linkedin: "https://www.linkedin.com/in/dyutimoy-bhunia-7241a1254/" },
+    { name: "Saptarshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952583/Saptarshi_Chatterjee_EE_u8zhry.webp", linkedin: "https://www.linkedin.com/in/saptarshi-chatterjee-3a8270262/" },
+    { name: "Indrakshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282152/WhatsApp_Image_2025-12-06_at_12.09.42_vqxbrq.jpg", linkedin: "https://www.linkedin.com/in/indrakshi-chatterjee-b02b97258/" },
+    { name: "Puspendu Bar", role: "Public Relations & Sponsorship Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282153/WhatsApp_Image_2025-12-06_at_12.09.59_mput7m.jpg", linkedin: "https://www.linkedin.com/in/puspendu-bar-73a149254/" },
+    { name: "Udipta Maiti", role: "Public Relations & Sponsorship Head", dept: "ME, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764953885/Udipta_Maiti_ME_nmnujy.webp", linkedin: "https://www.linkedin.com/in/udipta-maiti-88b193205/" },
+    { name: "Arghya Bala", role: "Design Head", dept: "CSE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952725/Arghya_Bala_CSE_rfki5t.webp", linkedin: "https://www.linkedin.com/in/arghya-bala-6a0bba253/" },
+    { name: "Samya Halder", role: "Design Head", dept: "ECE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282152/WhatsApp_Image_2025-12-06_at_12.22.41_udnisj.jpg", linkedin: "https://www.linkedin.com/in/vylarion/" },
+    { name: "Ishika Senapati", role: "Internal Communication & Content Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764953144/Ishika_Senapati_IT_q1yo4s.webp", linkedin: "https://www.linkedin.com/in/ishika-senapati-1291a3254/" },
+    { name: "Saikat Roy", role: "Internal Communication & Content Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952995/IMG_3054_e84ab2.webp", linkedin: "https://www.linkedin.com/in/saikat-roy-5b0341281/" },
 ];
 
-const convenors = [
-    { name: "Nadira Sultana", role: "Convenor", dept: "IT, 3rd Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nadira", linkedin: "#" },
-    { name: "Shatadru Dhar", role: "Convenor", dept: "IT, 3rd Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Shatadru", linkedin: "#" },
-    { name: "Sanjib Roy", role: "Convenor", dept: "ME, 3rd Year", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjib", linkedin: "#" },
+export const convenors = [
+    { name: "Sanjib Roy", role: "Convenor", dept: "ME, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765289748/Screenshot_2025-12-09_at_7.45.33_PM_pawqon.png", linkedin: "https://www.linkedin.com/in/sanjib-roy-449260291/" },
+    { name: "Nadira Sultana", role: "Convenor", dept: "IT, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765287311/WhatsApp_Image_2025-12-09_at_18.56.33_emeobm.jpg", linkedin: "https://www.linkedin.com/in/nadira-sultana-38b71028a/" },
+    { name: "Shatadru Dhar", role: "Convenor", dept: "IT, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765289844/Screenshot_2025-12-09_at_7.47.13_PM_ysslhx.png", linkedin: "https://www.linkedin.com/in/shatadru-dhar/" },
 ];
 
 const allMembers = [...facultyMembers, ...leadingMembers, ...convenors];
@@ -286,18 +287,27 @@ export default function Hero() {
 
                             <div className="flex items-center gap-8 animate-fade-in-up [animation-delay:0.4s] max-sm:gap-5">
                                 <div className="flex flex-col gap-0.5">
-                                    <span className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight">5+</span>
+                                    <span>
+                                    <CountUp to={10} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                    </span>
                                     <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Years Active</span>
                                 </div>
                                 <div className="w-px h-9 bg-[var(--border)]" />
                                 <div className="flex flex-col gap-0.5">
-                                    <span className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight">300+</span>
+                                    <span>
+                                    <CountUp to={100} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                    </span>
                                     <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Events Hosted</span>
                                 </div>
                                 <div className="w-px h-9 bg-[var(--border)]" />
                                 <div className="flex flex-col gap-0.5">
-                                    <span className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight">1000+</span>
-                                    <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Members</span>
+                                    <span>
+                                    <CountUp to={20000} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                    </span>
+                                    <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Atendees</span>
                                 </div>
                             </div>
                         </div>

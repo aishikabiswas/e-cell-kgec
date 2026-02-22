@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import { ScrollProgress } from './components/ui/scroll-progress';
 import Hero from './sections/Hero';
@@ -13,6 +13,16 @@ import Footer from './sections/Footer';
 import ESummitPage from './pages/ESummit';
 import EgnitionPage from './pages/Egnition';
 import LumoraPage from './pages/Lumora';
+import TeamPage from './pages/Team';
+import GalleryPage from './pages/Gallery';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 function App() {
   useEffect(() => {
@@ -29,6 +39,7 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       <ScrollProgress />
       <Navbar />
       <Routes>
@@ -49,6 +60,8 @@ function App() {
         <Route path="/events/e-summit" element={<ESummitPage />} />
         <Route path="/events/egnition" element={<EgnitionPage />} />
         <Route path="/events/lumora" element={<LumoraPage />} />
+        <Route path="/team" element={<TeamPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
       </Routes>
       <Footer />
     </>

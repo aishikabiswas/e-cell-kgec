@@ -7,27 +7,23 @@ const navItems = [
   {
     label: 'About',
     href: '/#about',
-    dropdown: [
-      { label: 'Our Story', href: '/#about' },
-      { label: 'Mission & Vision', href: '/#about' },
-    ],
   },
   {
     label: 'Events',
     href: '/#events',
     dropdown: [
-      { label: 'Upcoming Events', href: '/#events' },
-      { label: 'Past Events', href: '/#events' },
-      { label: 'Workshops', href: '/#events' },
+      { label: 'E-Summit', href: '/events/e-summit' },
+      { label: 'Egnition', href: '/events/egnition' },
+      { label: 'Lumora', href: '/events/lumora' },
     ],
   },
   {
     label: 'Team',
-    href: '/#team',
-    dropdown: [
-      { label: 'Core Team', href: '/#team' },
-      { label: 'Alumni', href: '/#team' },
-    ],
+    href: '/team',
+  },
+  {
+    label: 'Gallery',
+    href:'/gallery',
   },
   { label: 'Contact', href: '/#contact' },
 ];
