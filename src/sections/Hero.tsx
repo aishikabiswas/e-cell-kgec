@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, Sparkles, X, Images, Users, ChevronRight, Linkedin } from 'lucide-react';
+import { ArrowRight, X, Images, Users, ChevronRight, Linkedin } from 'lucide-react';
 import Stack from '../components/Stack';
 import Marquee from '../components/Marquee';
 import Folder from '../components/Folder';

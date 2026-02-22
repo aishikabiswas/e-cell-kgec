@@ -90,7 +90,7 @@
 //     );
 // }
 import { useState } from 'react';
-import { Github, Linkedin, Instagram, Facebook, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Linkedin, Instagram, Facebook, ArrowUpRight, ChevronDown } from 'lucide-react';
 
 const footerLinks = {
     'Quick Links': [
