@@ -33,7 +33,7 @@ export default function PastEvents() {
         const [isFlipped, setIsFlipped] = useState(false);
 
         return (
-            <div className="group relative w-full h-[450px]" style={{ perspective: "1000px" }}>
+            <div className="group relative w-full h-[350px] md:h-[450px]" style={{ perspective: "1000px" }}>
                 <div
                     className="w-full h-full transition-transform duration-700 relative"
                     style={{

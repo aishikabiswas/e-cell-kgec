@@ -74,9 +74,24 @@ export const AnimatedThemeToggler = ({
             ref={buttonRef}
             onClick={toggleTheme}
             className={cn(
-                "flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border)] text-[var(--text-secondary)] transition-all duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-dim)] bg-transparent",
-                className
-            )}
+  "relative flex items-center justify-center",
+
+  // size
+  "w-9 h-9 rounded-full",
+
+  // FORCE visible ring
+  "border-2 border-white dark:border-white",
+
+  // inner styles
+  "bg-transparent text-white",
+
+  // interactions
+  "transition-all duration-100",
+  "hover:border-[var(--accent)] hover:text-[var(--accent)]",
+  "hover:bg-[var(--accent-dim)]",
+
+  className
+)}
             aria-label="Toggle theme"
             {...props}
         >

@@ -96,7 +96,7 @@
 /* ===== Global Base Styles ===== */
 html {
   scroll-behavior: smooth;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 body {
@@ -105,7 +105,7 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+  overflow-x: hidden;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 

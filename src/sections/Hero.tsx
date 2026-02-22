@@ -255,9 +255,8 @@ export default function Hero() {
                     {/* === LEFT BOX — Main Content === */}
                     <div className={`row-span-2 col-span-1 rounded-3xl border border-[var(--border)] overflow-hidden relative bg-[var(--bg-card)] flex items-center p-12 transition-all duration-[550ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${expanded ? 'hidden' : 'max-md:w-full max-md:min-h-[500px] max-md:flex-1'}`}>
                         <div className="flex flex-col">
-                            <div className="inline-flex items-center gap-2 px-[18px] py-2 bg-[var(--accent-dim)] border border-[rgba(247,147,30,0.25)] rounded-full text-xs font-semibold text-[var(--accent)] uppercase tracking-wider mb-6 w-fit animate-fade-in-up">
-                                <Sparkles size={14} />
-                                Entrepreneurship Cell — KGEC
+                            <div className="inline-flex items-center gap-2 px-[18px] py-2 bg-[var(--accent-dim)] border border-[rgba(247,147,30,0.25)] rounded-full text-[11px] md:text-sm font-semibold text-[var(--accent)] uppercase tracking-wider mb-6 w-fit animate-fade-in-up">
+                                Entrepreneurship Cell of KGEC
                             </div>
 
                             <h1 className="text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.12] mb-[18px] animate-fade-in-up [animation-delay:0.1s]">
