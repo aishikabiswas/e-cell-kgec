@@ -39,7 +39,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 h-[72px] z-[1000] flex items-center transition-all duration-250 ease-in-out ${scrolled ? 'bg-[var(--bg-navbar)] backdrop-blur-[20px] border-b border-[var(--glass-border)]' : ''}`}>
+    <nav className={`fixed top-0 left-0 right-0 h-[72px] z-[1000] flex items-center transition-all duration-250 ease-in-out ${scrolled ? 'bg-[var(--bg-navbar)] backdrop-blur-[20px] border-b border-[var(--glass-border)]' : 'md:bg-transparent bg-[var(--bg-navbar)] backdrop-blur-[20px]'}`}>
       <div className="flex items-center justify-between w-full max-w-[1200px] mx-auto px-6">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-[var(--text-primary)] z-[1001]">

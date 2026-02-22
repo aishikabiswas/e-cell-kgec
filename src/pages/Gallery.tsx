@@ -108,10 +108,10 @@ export default function GalleryPage() {
           <Marquee vertical className="h-full min-h-0 [--duration:85s] [--gap:1rem]" reverse pauseOnHover>
             {imageCards}
           </Marquee>
-          <Marquee vertical className="h-full min-h-0 [--duration:78s] [--gap:1rem]" pauseOnHover>
+          <Marquee vertical className="hidden md:block h-full min-h-0 [--duration:78s] [--gap:1rem]" pauseOnHover>
             {imageCards}
           </Marquee>
-          <Marquee vertical className="h-full min-h-0 [--duration:82s] [--gap:1rem]" reverse pauseOnHover>
+          <Marquee vertical className="hidden md:block h-full min-h-0 [--duration:82s] [--gap:1rem]" reverse pauseOnHover>
             {imageCards}
           </Marquee>
         </div>
