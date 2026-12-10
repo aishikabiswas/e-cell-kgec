@@ -35,28 +35,74 @@ export const facultyMembers = [
     { name: "Dr. Biswanath Chakraborty", role: "Member", image: "/team/biswanath.jpg", linkedin: "https://www.linkedin.com/in/dr-biswanath-chakraborty-8a861025/" },
 ];
 
+
 export const leadingMembers = [
-    { name: "Sarit Paira", role: "Additional Secretary", dept: "ECE, 4th Year", image: "/team/sarit-paira.jpg", linkedin: "https://www.linkedin.com/in/sarit-paira-134801242/" },
-    { name: "Soumili Sahu", role: "Joint Secretary", dept: "EE, 4th Year", image: "/team/soumili-sahu.webp", linkedin: "https://www.linkedin.com/in/soumili-sahu-674485268/" },
-    { name: "Rupam Mandal", role: "Joint Secretary", dept: "ECE, 4th Year", image: "/team/rupam-mandal.webp", linkedin: "https://www.linkedin.com/in/mandalrupam/" },
-    { name: "Dyutimoy Bhuniya", role: "Joint Secretary", dept: "IT, 4th Year", image: "/team/dyutimoy.webp", linkedin: "https://www.linkedin.com/in/dyutimoy-bhunia-7241a1254/" },
-    { name: "Saptarshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952583/Saptarshi_Chatterjee_EE_u8zhry.webp", linkedin: "https://www.linkedin.com/in/saptarshi-chatterjee-3a8270262/" },
-    { name: "Indrakshi Chatterjee", role: "Web/Tech Lead", dept: "EE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282152/WhatsApp_Image_2025-12-06_at_12.09.42_vqxbrq.jpg", linkedin: "https://www.linkedin.com/in/indrakshi-chatterjee-b02b97258/" },
-    { name: "Puspendu Bar", role: "Public Relations & Sponsorship Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282153/WhatsApp_Image_2025-12-06_at_12.09.59_mput7m.jpg", linkedin: "https://www.linkedin.com/in/puspendu-bar-73a149254/" },
-    { name: "Udipta Maiti", role: "Public Relations & Sponsorship Head", dept: "ME, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764953885/Udipta_Maiti_ME_nmnujy.webp", linkedin: "https://www.linkedin.com/in/udipta-maiti-88b193205/" },
-    { name: "Arghya Bala", role: "Design Head", dept: "CSE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952725/Arghya_Bala_CSE_rfki5t.webp", linkedin: "https://www.linkedin.com/in/arghya-bala-6a0bba253/" },
-    { name: "Samya Halder", role: "Design Head", dept: "ECE, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765282152/WhatsApp_Image_2025-12-06_at_12.22.41_udnisj.jpg", linkedin: "https://www.linkedin.com/in/vylarion/" },
-    { name: "Ishika Senapati", role: "Internal Communication & Content Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764953144/Ishika_Senapati_IT_q1yo4s.webp", linkedin: "https://www.linkedin.com/in/ishika-senapati-1291a3254/" },
-    { name: "Saikat Roy", role: "Internal Communication & Content Head", dept: "IT, 4th Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1764952995/IMG_3054_e84ab2.webp", linkedin: "https://www.linkedin.com/in/saikat-roy-5b0341281/" },
+    {
+        name: "Shatadru Dhar",
+        role: "Additional Secretary & Web/Tech Lead",
+        dept: "IT, 4th Year",
+        image: "/team/shatadru.png",
+        linkedin: "https://www.linkedin.com/in/shatadru-dhar/"
+    },
+    {
+        name: "Sanjib Roy",
+        role: "Joint Secretary",
+        dept: "EE, 4th Year",
+        image: "/team/sanjib.jpeg",
+        linkedin: "https://www.linkedin.com/in/sanjib-roy-449260291/"
+    },
+    {
+        name: "Nadira Sultana",
+        role: "Joint Secretary & Web/Tech Lead",
+        dept: "IT, 4th Year",
+        image: "/team/nadira.jpeg",
+        linkedin: "https://www.linkedin.com/in/nadira-sultana-38b71028a/"
+    },
+    {
+        name: "Arghya Deep Pal",
+        role: "Public Relations & Sponsorship Head",
+        dept: "ME, 4th Year",
+        image: "/team/arghya.png",
+        linkedin: "https://www.linkedin.com/in/arghya-deep-pal-b18b73290/"
+    },
+    {
+        name: "Ankur Bhattacharya",
+        role: "Public Relations & Sponsorship Head",
+        dept: "ME, 4th Year",
+        image: "/team/ankur.png",
+        linkedin: "https://www.linkedin.com/in/ankur-bhattacharya-552152291/"
+    },
+    {
+        name: "Shuvajit Roy",
+        role: "Design Head",
+        dept: "EE, 4th Year",
+        image: "/team/shuvajit.png"
+    },
+    {
+        name: "Sambhunath Das",
+        role: "Design Head",
+        dept: "IT, 4th Year",
+        image: "/team/sambhunath.jpeg",
+        linkedin: "https://www.linkedin.com/in/sambhunath-das-038b74290/"
+    },
+    {
+        name: "Tanmoy Shil",
+        role: "Internal Communication & Content Head",
+        dept: "EE, 4th Year",
+        image: "/team/tanmoy.png",
+        linkedin: "https://www.linkedin.com/in/tanmoy-shil-334290291/"
+    },
+    {
+        name: "Jaladhar Pal",
+        role: "Internal Communication & Content Head",
+        dept: "ME, 4th Year",
+        image: "/team/jaladhar.png",
+        linkedin: "https://www.linkedin.com/in/jaladhar-pal-b922ba291/"
+    }
 ];
 
-export const convenors = [
-    { name: "Sanjib Roy", role: "Convenor", dept: "ME, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765289748/Screenshot_2025-12-09_at_7.45.33_PM_pawqon.png", linkedin: "https://www.linkedin.com/in/sanjib-roy-449260291/" },
-    { name: "Nadira Sultana", role: "Convenor", dept: "IT, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765287311/WhatsApp_Image_2025-12-09_at_18.56.33_emeobm.jpg", linkedin: "https://www.linkedin.com/in/nadira-sultana-38b71028a/" },
-    { name: "Shatadru Dhar", role: "Convenor", dept: "IT, 3rd Year", image: "https://res.cloudinary.com/dkxskaege/image/upload/v1765289844/Screenshot_2025-12-09_at_7.47.13_PM_ysslhx.png", linkedin: "https://www.linkedin.com/in/shatadru-dhar/" },
-];
 
-const allMembers = [...facultyMembers, ...leadingMembers, ...convenors];
+const allMembers = [...facultyMembers, ...leadingMembers];
 
 interface Member {
     name: string;
@@ -182,33 +228,6 @@ export default function Hero() {
                         ))}
                     </div>
                 </div>
-
-                {/* Convenors Section */}
-                <div className="mt-4">
-                    <h4 className="text-[1.35rem] font-bold text-[var(--accent)] mb-5 flex items-center gap-2">
-                        <span>Conveners</span>
-                        <div className="flex-1 h-px bg-gradient-to-r from-[var(--border)] to-transparent ml-4"></div>
-                    </h4>
-                    <div className="grid grid-cols-3 gap-4 max-md:grid-cols-2 max-sm:grid-cols-1">
-                        {convenors.map((m, i) => (
-                            <div
-                                key={i}
-                                onClick={(e) => { e.stopPropagation(); setSelectedMember(m); }}
-                                className="flex gap-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] transition-all hover:border-[var(--accent)] hover:shadow-[var(--shadow-glow)] items-center cursor-pointer group"
-                            >
-                                <div className="w-12 h-12 rounded-full bg-cover bg-center shrink-0 border border-[var(--border)] group-hover:scale-105 transition-transform" style={{ backgroundImage: `url(${m.image})` }}></div>
-                                <div className="min-w-0">
-                                    <h5 className="text-sm font-bold text-[var(--text-primary)] truncate" title={m.name}>{m.name}</h5>
-                                    <p className="text-xs font-medium text-[var(--accent)] truncate">{m.role}</p>
-                                    <p className="text-[10px] text-[var(--text-secondary)] truncate">{m.dept}</p>
-                                    <div className="text-[var(--text-muted)] mt-1 group-hover:text-[#0077b5] transition-colors">
-                                        <Linkedin size={14} />
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
             </div>
         </div>
     );
@@ -287,24 +306,24 @@ export default function Hero() {
                             <div className="flex items-center gap-8 animate-fade-in-up [animation-delay:0.4s] max-sm:gap-5">
                                 <div className="flex flex-col gap-0.5">
                                     <span>
-                                    <CountUp to={10} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
-                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                        <CountUp to={10} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                        <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
                                     </span>
                                     <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Years Active</span>
                                 </div>
                                 <div className="w-px h-9 bg-[var(--border)]" />
                                 <div className="flex flex-col gap-0.5">
                                     <span>
-                                    <CountUp to={100} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
-                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                        <CountUp to={100} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                        <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
                                     </span>
                                     <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Events Hosted</span>
                                 </div>
                                 <div className="w-px h-9 bg-[var(--border)]" />
                                 <div className="flex flex-col gap-0.5">
                                     <span>
-                                    <CountUp to={20000} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
-                                    <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
+                                        <CountUp to={20000} className="text-[1.6rem] max-sm:text-xl font-extrabold text-[var(--accent)] tracking-tight" />
+                                        <span className="text-[1.6rem] max-sm:text-xl text-[var(--accent)] uppercase tracking-wider">+</span>
                                     </span>
                                     <span className="text-[0.72rem] font-medium text-[var(--text-muted)] uppercase tracking-wider">Atendees</span>
                                 </div>
@@ -412,7 +431,7 @@ export default function Hero() {
                                             <span className="text-[10px] font-bold text-black uppercase tracking-wider text-center px-1">Faculty<br />Body</span>
                                         </div>,
                                         <div className="w-full h-full flex items-center justify-center bg-white rounded-lg border border-gray-200">
-                                            <span className="text-[10px] font-bold text-black uppercase tracking-wider text-center px-1">Convenors</span>
+                                            <span className="text-[10px] font-bold text-black uppercase tracking-wider text-center px-1">Leading<br />Members</span>
                                         </div>,
                                         <div className="w-full h-full flex items-center justify-center bg-white rounded-lg border border-gray-200">
                                             <span className="text-[10px] font-bold text-black uppercase tracking-wider text-center px-1">Leading<br />Members</span>

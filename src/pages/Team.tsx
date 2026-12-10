@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Users, Linkedin } from 'lucide-react';
-import { facultyMembers, leadingMembers, convenors } from '../sections/Hero';
+import { facultyMembers, leadingMembers } from '../sections/Hero';
 
 type Member = { name: string; role: string; image: string; linkedin: string; dept?: string };
 
@@ -111,11 +111,6 @@ export default function TeamPage() {
               <span>Convenors</span>
               <div className="flex-1 h-px bg-gradient-to-r from-[var(--border)] to-transparent ml-4" />
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {convenors.map((m, i) => (
-                <TeamCard key={i} member={m} section="Convenor" />
-              ))}
-            </div>
           </div>
         </div>
       </section>
